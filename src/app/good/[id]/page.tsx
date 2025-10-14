@@ -19,7 +19,14 @@ interface PageProps {
 
 async function page({ params }: PageProps) {
   const { id } = await params;
-  const { title, image, description, category, rating } = mockData;
+
+  // fetch를 이용한 자료 출력
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/products/${id}`
+  );
+  const good: GoodDataType = await response.json();
+
+  const { title, image, description, category, rating } = good;
 
   return (
     <div className={styles.container}>
