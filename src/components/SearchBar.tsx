@@ -6,8 +6,8 @@ import React, { useEffect, useState } from "react";
 const SearchBar = () => {
   // 동적 라우팅
   const router = useRouter(); // next/navigation
-  const [search, setSearch] = useState("");
   const searchParams = useSearchParams();
+  const [search, setSearch] = useState("");
 
   const q = searchParams.get("keyword");
   useEffect(() => {
@@ -31,7 +31,7 @@ const SearchBar = () => {
       handleSearch();
     }
   };
-  
+
   return (
     <div className={styles.container}>
       <input

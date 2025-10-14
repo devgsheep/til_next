@@ -11,10 +11,12 @@ import { GoodDataType } from "@/types/types";
 async function AllGoods() {
   // 아래의 fetch 함수는 js 내장 함수가 아니라 Next.js의 내장함수
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/products?limit=10`
+    `${process.env.NEXT_PUBLIC_API_URL}/products?limit=10`,
+    {
+      cache: "force-cache",
+    }
   );
   const allGoods: GoodDataType[] = await response.json();
-  console.log(allGoods);
   return (
     <div>
       {allGoods.map((item) => (
@@ -28,7 +30,10 @@ async function AllGoods() {
 async function RecommendGoods() {
   // js의 내장 fetch가 아니고, Next.js의 내장 fetch 입니다.
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/products?limit=3`
+    `${process.env.NEXT_PUBLIC_API_URL}/products?limit=3`,
+    {
+      cache: "force-cache",
+    }
   );
   const allGoods: GoodDataType[] = await response.json();
   return (
